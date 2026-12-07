@@ -1,279 +1,1306 @@
-<!doctype html>
-<html lang="es" class="scroll-smooth">
- <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menta &amp; Romero — Rooftop Gastronómico, Altamira Village, Caracas</title>
-  <meta name="description" content="Restaurante rooftop en Altamira Village con vista panorámica al Ávila, piscina y cocina de autor por el chef Víctor Moreno. Reserva tu mesa.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoVault - Banco Digital & Control de Gastos</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#0B131D',
-            'ink-soft': '#131F2E',
-            mint: '#9FD8B4',
-            cream: '#FDFBF7',
-            'cream-dim': '#C5C8C6',
-            gold: '#E5C158',
-            terracotta: '#D97757'
-          },
-          fontFamily: {
-            sans: ['Jost', 'sans-serif'],
-            display: ['Cormorant Garamond', 'serif']
-          }
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #0E101A;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Contenedor a pantalla completa adaptado a cualquier dispositivo con resplandor morado-azul */
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #0E101A;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.24) 0%, rgba(14, 16, 26, 0) 45%),
+        radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(14, 16, 26, 0) 48%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Degradado luminoso Morado / Violeta Eléctrico / Azul Cian estilo iOS */
+    .mint-gradient {
+      background: linear-gradient(135deg, #7C3AED 0%, #6366F1 48%, #38BDF8 100%);
+      color: #FFFFFF;
+    }
+
+    .mint-pill-active {
+      background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Tarjeta inactiva */
+    .dark-card {
+      background-color: #1B1E2E;
+      color: #FFFFFF;
+      border: 1px solid rgba(139, 92, 246, 0.12);
+      transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .active-card {
+      background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 52%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.28);
+    }
+
+    /* Ocultar barra de scroll en filtros horizontales */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toggle Switch */
+    .toggle-track {
+      width: 46px;
+      height: 24px;
+      border-radius: 9999px;
+      position: relative;
+      transition: background-color 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-track.on {
+      background-color: rgba(14, 16, 26, 0.55);
+    }
+
+    .toggle-track.off {
+      background-color: #363B54;
+    }
+
+    .toggle-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+    }
+
+    .toggle-track.on .toggle-thumb {
+      transform: translateX(25px);
+      background: linear-gradient(135deg, #C4B5FD, #7DD3FC);
+      box-shadow: 0 0 8px rgba(125, 211, 252, 0.75);
+    }
+
+    .toggle-track.off .toggle-thumb {
+      transform: translateX(3px);
+      background-color: #CBD5E1;
+    }
+
+    /* Animación suave de entrada */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
-  </script>
- </head>
- <body id="inicio" class="bg-ink text-cream font-sans antialiased selection:bg-mint selection:text-ink">
-  <div class="flex min-h-screen flex-col">
-   
-   <!-- HEADER -->
-   <header id="site-header" class="sticky top-0 z-50 w-full border-b transition-all duration-500 border-transparent bg-gradient-to-b from-ink/90 to-ink/60 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:py-4">
-     <a class="group flex shrink-0 items-center" href="#inicio">
-      <span class="font-display text-2xl font-semibold tracking-wider text-cream group-hover:text-mint transition-colors">
-        Menta <span class="italic text-mint">&amp;</span> Romero
-      </span>
-     </a>
-     
-     <!-- NAVIGATION (DESKTOP) -->
-     <nav class="hidden items-center gap-7 lg:flex">
-      <a class="relative text-sm font-light tracking-wide transition-colors duration-300 hover:text-mint text-mint" href="#inicio">Inicio</a>
-      <a class="relative text-sm font-light tracking-wide transition-colors duration-300 hover:text-mint text-cream/80" href="#experiencia">Experiencia</a>
-      <a class="relative text-sm font-light tracking-wide transition-colors duration-300 hover:text-mint text-cream/80" href="#menu-preview">Menú Real</a>
-      <a class="relative text-sm font-light tracking-wide transition-colors duration-300 hover:text-mint text-cream/80" href="#reservar">Reservas</a>
-      <a class="relative text-sm font-light tracking-wide transition-colors duration-300 hover:text-mint text-cream/80" href="#contacto">Ubicación</a>
-     </nav>
 
-     <div class="flex items-center gap-3">
-      <a href="https://api.whatsapp.com/send?phone=584127005557" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-sm text-cream/90 transition-all duration-300 hover:border-mint hover:text-mint md:flex">
-       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>
-       +58 412-7005557
-      </a>
-      <a href="#reservar" class="hidden rounded-full bg-mint px-5 py-2.5 text-sm font-medium tracking-wide text-ink transition-all duration-300 hover:bg-cream hover:shadow-[0_0_28px_rgba(159,216,180,0.45)] sm:block">Reservar mesa</a>
+    .animate-fade-up {
+      animation: fadeUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+    <!-- CONTENIDO DESPLAZABLE PRINCIPAL -->
+    <div id="scrollArea" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-32">
       
-      <!-- HAMBURGER BUTTON (MOBILE & TABLET) -->
-      <button id="menu-btn" type="button" aria-label="Abrir menú" class="rounded-full border border-cream/20 p-2.5 text-cream transition-colors hover:text-mint lg:hidden">
-       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
-      </button>
-     </div>
-    </div>
-
-    <!-- MOBILE MENU DRAWER -->
-    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-ink/95 border-b border-cream/10 px-6 py-6 backdrop-blur-xl lg:hidden shadow-2xl transition-all">
-      <nav class="flex flex-col gap-4 text-center">
-        <a class="text-base text-cream hover:text-mint py-2 mobile-link" href="#inicio">Inicio</a>
-        <a class="text-base text-cream hover:text-mint py-2 mobile-link" href="#experiencia">Experiencia</a>
-        <a class="text-base text-cream hover:text-mint py-2 mobile-link" href="#menu-preview">Menú Real</a>
-        <a class="text-base text-cream hover:text-mint py-2 mobile-link" href="#reservar">Reservas</a>
-        <a class="text-base text-cream hover:text-mint py-2 mobile-link" href="#contacto">Ubicación</a>
-        <a href="#reservar" class="mt-2 rounded-full bg-mint px-6 py-3 text-sm font-medium text-ink text-center mobile-link">Reservar mesa</a>
-      </nav>
-    </div>
-   </header>
-
-   <main class="flex-1">
-    
-    <!-- HERO SECTION -->
-    <section class="relative isolate overflow-hidden">
-      <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=1920&amp;q=80" alt="Rooftop en Altamira Village con vista al Ávila" class="absolute inset-0 -z-25 h-full w-full object-cover filter brightness-75">
-      <div class="absolute inset-0 -z-20 bg-gradient-to-b from-ink/85 via-ink/70 to-ink"></div>
-      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/40 to-transparent"></div>
-      
-      <div class="mx-auto max-w-7xl px-5 pb-24 pt-20 sm:px-8 sm:pb-32 sm:pt-28 lg:pb-40 lg:pt-36">
-       <div class="max-w-2xl">
-        <div class="flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.32em] text-mint">
-         <span class="h-px w-10 bg-mint/60"></span>Altamira Village · Caracas
+      <!-- ENCABEZADO (HEADER) -->
+      <header class="flex items-start justify-between mb-6">
+        <div>
+          <h1 class="text-[23px] font-bold tracking-tight leading-tight flex items-center gap-1.5">
+            <span>Hola,</span>
+            <button id="headerUserNameBtn" onclick="openNameModal()" class="bg-gradient-to-r from-[#A855F7] to-[#38BDF8] bg-clip-text text-transparent hover:underline focus:outline-none text-left" title="Toca para editar tu nombre">
+              Alex!
+            </button>
+          </h1>
+          <p id="currentDateText" class="text-[13px] text-[#94A3B8] font-medium mt-0.5">
+            Lunes, Dic 07, 2026
+          </p>
         </div>
-        <h1 class="mt-6 font-display text-[2.75rem] font-light leading-[1.05] tracking-tight text-cream sm:text-6xl lg:text-7xl">Cenar mirando<span class="block italic text-mint">al Ávila</span></h1>
-        <p class="mt-7 max-w-xl text-base font-light leading-relaxed text-cream-dim sm:text-lg">Cocina de autor de fusión caraqueña bajo la dirección del chef Víctor Moreno. Terraza rooftop con piscina, coctelería y música en vivo.</p>
+
+        <!-- Botón superior derecho de 4 cuadrados (Menú rápido / Nuevo registro) -->
+        <button onclick="openQuickMenu()" aria-label="Menú Rápido" class="p-2.5 rounded-2xl bg-[#1B1E2E]/90 hover:bg-[#262B42] border border-indigo-500/20 active:scale-95 transition text-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"></rect>
+          </svg>
+        </button>
+      </header>
+
+      <!-- VISTA 1: INICIO (HOME) -->
+      <main id="view-home" class="animate-fade-up">
         
-        <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-         <a href="#reservar" class="group inline-flex items-center justify-center gap-2 rounded-full bg-mint px-7 py-3.5 text-sm font-medium tracking-wide text-ink transition-all duration-300 hover:bg-cream hover:shadow-[0_0_36px_rgba(159,216,180,0.5)]">Reservar mi mesa
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-         </a>
-         <a class="inline-flex items-center justify-center gap-2 rounded-full border border-cream/25 px-7 py-3.5 text-sm font-light tracking-wide text-cream transition-all duration-300 hover:border-mint hover:text-mint" href="#menu-preview">Ver el menú</a>
+        <!-- TARJETA PRINCIPAL DE BALANCE (Degradado Morado-Azul luminoso) -->
+        <section onclick="openTransactionModal()" class="mint-gradient rounded-[26px] p-5 mb-5 shadow-xl shadow-indigo-950/50 border border-white/20 cursor-pointer active:scale-[0.99] transition">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Icono estilizado + Título + Subtítulo -->
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </div>
+              <div class="truncate">
+                <h2 class="text-[20px] font-extrabold leading-tight tracking-tight text-white">Balance Total</h2>
+                <p id="activeAccountsSubtitle" class="text-[12px] font-semibold text-white/80 truncate">
+                  Todas tus cuentas activas
+                </p>
+              </div>
+            </div>
+
+            <!-- Monto Total Consolidado a la derecha -->
+            <div class="text-right shrink-0">
+              <span id="totalBalanceDisplay" class="text-[28px] sm:text-[31px] font-extrabold tracking-tight text-white leading-none drop-shadow-sm">
+                $4,250
+              </span>
+            </div>
+          </div>
+
+          <!-- Fila inferior de 4 métricas -->
+          <div class="grid grid-cols-4 gap-2 mt-5 pt-2 border-t border-white/15 text-center">
+            <div>
+              <p id="metricIncome" class="text-[14px] font-extrabold text-white">+$1,800</p>
+              <p class="text-[11px] font-semibold text-white/75 mt-0.5">Ingresos</p>
+            </div>
+            <div>
+              <p id="metricExpense" class="text-[14px] font-extrabold text-white">-$650</p>
+              <p class="text-[11px] font-semibold text-white/75 mt-0.5">Gastos</p>
+            </div>
+            <div>
+              <p id="metricActiveCount" class="text-[14px] font-extrabold text-white">3/4</p>
+              <p class="text-[11px] font-semibold text-white/75 mt-0.5">Activas</p>
+            </div>
+            <div>
+              <p id="metricSavingsRate" class="text-[14px] font-extrabold text-white">64%</p>
+              <p class="text-[11px] font-semibold text-white/75 mt-0.5">Ahorro</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BARRA HORIZONTAL DE FILTROS -->
+        <section class="flex items-center gap-2.5 overflow-x-auto no-scrollbar mb-5 pb-1" id="categoryPills">
+          <button data-filter="all" onclick="setFilter('all')" class="filter-pill mint-pill-active px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition">
+            Todas las Cuentas
+          </button>
+          <button data-filter="bank" onclick="setFilter('bank')" class="filter-pill bg-[#1B1E2E] text-[#94A3B8] px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition">
+            Bancos
+          </button>
+          <button data-filter="cash" onclick="setFilter('cash')" class="filter-pill bg-[#1B1E2E] text-[#94A3B8] px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition">
+            Efectivo
+          </button>
+          <button data-filter="savings" onclick="setFilter('savings')" class="filter-pill bg-[#1B1E2E] text-[#94A3B8] px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition">
+            Ahorros / Tarjetas
+          </button>
+        </section>
+
+        <!-- CUADRÍCULA RESPONSIVA DE CUENTAS BANCARIAS -->
+        <section id="accountsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-7">
+          <!-- Se renderiza dinámicamente con JS -->
+        </section>
+
+        <!-- SECCIÓN DE ÚLTIMOS MOVIMIENTOS MANUALES -->
+        <section class="mb-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-[15px] sm:text-[16px] font-bold text-white">Últimos Movimientos</h3>
+            <button onclick="openTransactionModal()" class="text-[12px] sm:text-[13px] font-semibold text-[#38BDF8] hover:text-[#A855F7] transition flex items-center gap-1">
+              <span>+ Anotar gasto/ingreso</span>
+            </button>
+          </div>
+
+          <div id="recentTransactionsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
+            <!-- Movimientos renderizados dinámicamente -->
+          </div>
+        </section>
+      </main>
+
+      <!-- VISTA 2: ESTADÍSTICAS (Gráfico circular / Analítica) -->
+      <main id="view-stats" class="hidden animate-fade-up">
+        <h2 class="text-[19px] font-bold mb-1">Análisis Financiero</h2>
+        <p class="text-[13px] text-[#94A3B8] mb-5">Distribución de tus gastos e ingresos manuales</p>
+
+        <!-- Tarjeta resumen de flujo -->
+        <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[24px] p-5 mb-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <p class="text-[12px] text-[#94A3B8]">Flujo Neto Registrado</p>
+              <p id="statsNetFlow" class="text-[24px] font-extrabold text-[#38BDF8] mt-0.5">+$1,150.00</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center text-[#A855F7]">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Barra comparativa Ingresos vs Gastos -->
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-[12px] mb-1">
+                <span class="text-[#94A3B8]">Ingresos Totales</span>
+                <span id="statsTotalIncome" class="font-bold text-[#38BDF8]">$1,800.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#0E101A] rounded-full overflow-hidden">
+                <div id="statsIncomeBar" class="h-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] rounded-full transition-all duration-500" style="width: 75%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[12px] mb-1">
+                <span class="text-[#94A3B8]">Gastos Totales</span>
+                <span id="statsTotalExpense" class="font-bold text-rose-400">$650.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-[#0E101A] rounded-full overflow-hidden">
+                <div id="statsExpenseBar" class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: 35%"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-cream-dim">
-         <div class="flex items-center gap-2">
-          <div class="flex items-center gap-0.5 text-gold">
-           ★★★★★
-          </div>
-          <span class="text-cream font-medium">4.5</span><span class="text-cream-dim/70">· Google Maps</span>
-         </div>
-         <div class="flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-mint"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          Nivel Terrazas, Altamira Village
-         </div>
+        <!-- Gastos por categoría -->
+        <h3 class="text-[15px] font-bold mb-3">Gastos por Categoría</h3>
+        <div id="categoryBreakdownList" class="space-y-2.5 mb-6">
+          <!-- Renderizado dinámico -->
         </div>
-       </div>
+
+        <!-- Historial Completo con opción de eliminar -->
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[15px] font-bold">Historial Completo</h3>
+          <button onclick="openTransactionModal()" class="text-[12px] font-semibold text-[#38BDF8]">+ Nuevo</button>
+        </div>
+        <div id="fullTransactionsList" class="space-y-2.5">
+          <!-- Renderizado dinámico -->
+        </div>
+      </main>
+
+      <!-- VISTA 3: AJUSTES (Engranaje) -->
+      <main id="view-settings" class="hidden animate-fade-up">
+        <h2 class="text-[19px] font-bold mb-1">Configuración</h2>
+        <p class="text-[13px] text-[#94A3B8] mb-5">Personaliza tu banco digital manual</p>
+
+        <div class="space-y-3.5">
+          <!-- Nombre de usuario -->
+          <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[22px] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[14px] font-bold">Nombre de Perfil</p>
+              <p id="settingsUserNameDisplay" class="text-[12px] text-[#38BDF8] font-medium">Alex</p>
+            </div>
+            <button onclick="openNameModal()" class="px-3.5 py-2 rounded-xl bg-[#0E101A] text-[12px] font-semibold text-white hover:bg-indigo-950/60">
+              Editar
+            </button>
+          </div>
+
+          <!-- Moneda Principal -->
+          <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[22px] p-4">
+            <p class="text-[14px] font-bold mb-1">Símbolo de Moneda</p>
+            <p class="text-[12px] text-[#94A3B8] mb-3">Elige la divisa principal para mostrar tus saldos</p>
+            <div class="grid grid-cols-4 gap-2" id="currencySelector">
+              <button onclick="setCurrency('$')" data-curr="$" class="curr-btn py-2 rounded-xl text-[13px] font-bold bg-[#0E101A] text-white border border-transparent">$ USD</button>
+              <button onclick="setCurrency('€')" data-curr="€" class="curr-btn py-2 rounded-xl text-[13px] font-bold bg-[#0E101A] text-white border border-transparent">€ EUR</button>
+              <button onclick="setCurrency('Bs.')" data-curr="Bs." class="curr-btn py-2 rounded-xl text-[13px] font-bold bg-[#0E101A] text-white border border-transparent">Bs. VES</button>
+              <button onclick="setCurrency('MX$')" data-curr="MX$" class="curr-btn py-2 rounded-xl text-[13px] font-bold bg-[#0E101A] text-white border border-transparent">MXN</button>
+            </div>
+          </div>
+
+          <!-- Exportar resumen al portapapeles -->
+          <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[22px] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[14px] font-bold">Copiar Reporte Financiero</p>
+              <p class="text-[12px] text-[#94A3B8]">Copia un resumen de tus cuentas y balance</p>
+            </div>
+            <button onclick="copySummaryReport()" class="px-3.5 py-2 rounded-xl mint-pill-active text-[12px]">
+              Copiar
+            </button>
+          </div>
+
+          <!-- Reiniciar datos -->
+          <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[22px] p-4 flex items-center justify-between">
+            <div>
+              <p class="text-[14px] font-bold text-rose-400">Restaurar Datos de Ejemplo</p>
+              <p class="text-[12px] text-[#94A3B8]">Vuelve a cargar las cuentas y gastos iniciales</p>
+            </div>
+            <button onclick="openConfirmReset()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-[12px] font-semibold">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- VISTA 4: BILLETERA / GESTIÓN DE CUENTAS (Usuario) -->
+      <main id="view-wallet" class="hidden animate-fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-[19px] font-bold">Mis Cuentas Bancarias</h2>
+            <p class="text-[13px] text-[#94A3B8]">Edita saldos manualmente o crea nuevas</p>
+          </div>
+          <button onclick="openAccountModal()" class="mint-pill-active px-3.5 py-2 rounded-xl text-[12px] shadow">
+            + Nueva
+          </button>
+        </div>
+
+        <div id="manageAccountsList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Lista detallada de cuentas para editar/eliminar -->
+        </div>
+      </main>
+
+    </div>
+
+    <!-- BOTÓN FLOTANTE DE ACCIÓN RÁPIDA (Anotar Gasto / Ingreso) -->
+    <button onclick="openTransactionModal()" aria-label="Anotar movimiento" class="fixed right-5 sm:right-8 bottom-24 w-14 h-14 p-3.5 rounded-full mint-gradient border border-white/25 shadow-2xl shadow-indigo-600/40 flex items-center justify-center active:scale-90 transition z-30" title="Anotar Gasto o Ingreso">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA A PANTALLA COMPLETA -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-[#0E101A]/90 backdrop-blur-xl border-t border-indigo-500/15 px-6 pt-3 pb-5 z-30">
+      <div class="max-w-lg mx-auto flex items-center justify-around">
+        <!-- 1. Inicio (Casa) -->
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center w-12 h-11 text-[#8B5CF6] transition">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+          </svg>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] mt-1.5"></span>
+        </button>
+
+        <!-- 2. Estadísticas (Gráfico Circular) -->
+        <button onclick="switchTab('stats')" data-tab="stats" class="nav-btn flex flex-col items-center justify-center w-12 h-11 text-[#64748B] hover:text-white transition">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+          </svg>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] mt-1.5 opacity-0"></span>
+        </button>
+
+        <!-- 3. Ajustes (Engranaje) -->
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center justify-center w-12 h-11 text-[#64748B] hover:text-white transition">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] mt-1.5 opacity-0"></span>
+        </button>
+
+        <!-- 4. Perfil / Cuentas (Usuario) -->
+        <button onclick="switchTab('wallet')" data-tab="wallet" class="nav-btn flex flex-col items-center justify-center w-12 h-11 text-[#64748B] hover:text-white transition">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="nav-dot w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] mt-1.5 opacity-0"></span>
+        </button>
       </div>
-    </section>
+    </nav>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experiencia" class="relative bg-ink py-24 sm:py-32 border-t border-cream/5">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-       <div class="max-w-2xl">
-        <div class="flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.32em] text-terracotta">
-         <span class="h-px w-10 bg-terracotta/60"></span>La experiencia
-        </div>
-        <h2 class="mt-5 font-display text-4xl font-light leading-tight text-cream sm:text-5xl">Un ambiente <span class="italic text-mint">incomparable</span></h2>
-        <p class="mt-5 text-base font-light leading-relaxed text-cream-dim">Disfruta de nuestra terraza al aire libre, brunch los fines de semana, coctelería exclusiva y eventos de música en vivo en Chacao.</p>
-       </div>
-       
-       <div class="mt-14 grid gap-6 md:grid-cols-3">
-        <article class="group relative overflow-hidden rounded-2xl border border-cream/8 bg-ink-soft">
-         <div class="relative h-72 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&amp;q=80" alt="Cena romántica Menta &amp; Romero" class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink-soft via-ink-soft/30 to-transparent"></div>
-          <span class="absolute left-4 top-4 rounded-full border border-mint/40 bg-ink/70 px-3 py-1 text-[0.65rem] uppercase tracking-[0.2em] text-mint backdrop-blur-sm">Para dos</span>
-         </div>
-         <div class="p-6">
-          <h3 class="font-display text-2xl font-normal text-cream">Cenas Románticas</h3>
-          <p class="mt-3 text-sm font-light leading-relaxed text-cream-dim">Ubicación privada en la terraza con vistas al Ávila iluminado y veladas a la luz de las velas.</p>
-         </div>
-        </article>
+    <!-- ==================== MODALES INTERACTIVOS ==================== -->
 
-        <article class="group relative overflow-hidden rounded-2xl border border-cream/8 bg-ink-soft">
-         <div class="relative h-72 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&amp;q=80" alt="Coctelería y música en vivo" class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink-soft via-ink-soft/30 to-transparent"></div>
-          <span class="absolute left-4 top-4 rounded-full border border-mint/40 bg-ink/70 px-3 py-1 text-[0.65rem] uppercase tracking-[0.2em] text-mint backdrop-blur-sm">Música &amp; Cocteles</span>
-         </div>
-         <div class="p-6">
-          <h3 class="font-display text-2xl font-normal text-cream">Agenda Cultural &amp; Bar</h3>
-          <p class="mt-3 text-sm font-light leading-relaxed text-cream-dim">Tragos de autor, noches de jazz, música en vivo y el mejor ambiente de Altamira.</p>
-         </div>
-        </article>
-
-        <article class="group relative overflow-hidden rounded-2xl border border-cream/8 bg-ink-soft">
-         <div class="relative h-72 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&amp;q=80" alt="Brunch y eventos corporativos" class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110">
-          <div class="absolute inset-0 bg-gradient-to-t from-ink-soft via-ink-soft/30 to-transparent"></div>
-          <span class="absolute left-4 top-4 rounded-full border border-mint/40 bg-ink/70 px-3 py-1 text-[0.65rem] uppercase tracking-[0.2em] text-mint backdrop-blur-sm">Brunch &amp; Eventos</span>
-         </div>
-         <div class="p-6">
-          <h3 class="font-display text-2xl font-normal text-cream">Brunch &amp; Reuniones</h3>
-          <p class="mt-3 text-sm font-light leading-relaxed text-cream-dim">Propuestas gastronómicas para mañanas de fin de semana y espacios adaptados para eventos privados.</p>
-         </div>
-        </article>
-       </div>
-      </div>
-    </section>
-
-    <!-- REAL MENU SECTION -->
-    <section id="menu-preview" class="py-24 bg-gradient-to-b from-ink to-ink-soft border-t border-cream/5">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="text-center max-w-2xl mx-auto">
-          <div class="flex justify-center items-center gap-3 text-[0.7rem] uppercase tracking-[0.32em] text-mint">
-            <span class="h-px w-10 bg-mint/60"></span>Carta Destacada<span class="h-px w-10 bg-mint/60"></span>
-          </div>
-          <h2 class="mt-5 font-display text-4xl font-light text-cream sm:text-5xl">Especialidades de la <span class="italic text-mint">Casa</span></h2>
-          <p class="mt-4 text-cream-dim text-sm sm:text-base font-light">Selección de los platos más aclamados por nuestros comensales en Caracas.</p>
+    <!-- MODAL 1: ANOTAR GASTO O INGRESO MANUAL -->
+    <div id="transactionModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-[#151826] w-full max-w-lg rounded-t-[30px] sm:rounded-[30px] p-6 border-t sm:border border-indigo-500/20 animate-fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-[18px] font-bold">Registrar Movimiento</h3>
+          <button onclick="closeModal('transactionModal')" class="w-8 h-8 rounded-full bg-[#1B1E2E] flex items-center justify-center text-[#94A3B8] hover:text-white">✕</button>
         </div>
 
-        <div class="mt-14 grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-          <div class="p-6 rounded-2xl bg-ink/60 border border-cream/10">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-display text-xl text-cream font-medium">Carpaccio de Lomito</h3>
-              <span class="text-mint font-semibold">Insignia</span>
-            </div>
-            <p class="mt-2 text-sm text-cream-dim font-light">Finas láminas de lomito marinado con aderezo especial, láminas de queso madurado y alcaparras.</p>
+        <form id="transactionForm" onsubmit="saveTransaction(event)" class="space-y-3.5">
+          <!-- Selector Tipo: Gasto / Ingreso -->
+          <div class="grid grid-cols-2 gap-2 p-1 bg-[#0E101A] rounded-2xl">
+            <button type="button" id="typeExpenseBtn" onclick="setTxType('expense')" class="py-2.5 rounded-xl text-[13px] font-bold bg-rose-500 text-white transition">
+              - Gasto
+            </button>
+            <button type="button" id="typeIncomeBtn" onclick="setTxType('income')" class="py-2.5 rounded-xl text-[13px] font-bold text-[#94A3B8] transition">
+              + Ingreso
+            </button>
           </div>
-          
-          <div class="p-6 rounded-2xl bg-ink/60 border border-cream/10">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-display text-xl text-cream font-medium">Pulpo Trufado</h3>
-              <span class="text-mint font-semibold">Recomendado</span>
-            </div>
-            <p class="mt-2 text-sm text-cream-dim font-light">Laminado de pulpo tierno bañado en aceite de trufa blanca y toques cítricos de autor.</p>
+          <input type="hidden" id="txType" value="expense" />
+
+          <!-- Monto -->
+          <div>
+            <label class="block text-[12px] text-[#94A3B8] mb-1">Monto</label>
+            <input type="number" id="txAmount" step="0.01" min="0.01" required placeholder="0.00" class="w-full bg-[#1B1E2E] text-white text-[22px] font-extrabold px-4 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
           </div>
 
-          <div class="p-6 rounded-2xl bg-ink/60 border border-cream/10">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-display text-xl text-cream font-medium">Focaccia Rellena</h3>
-              <span class="text-mint font-semibold">Favorito</span>
-            </div>
-            <p class="mt-2 text-sm text-cream-dim font-light">Pan artesanal horneado en casa, relleno con hierbas aromáticas, quesos y embutidos seleccionados.</p>
+          <!-- Concepto -->
+          <div>
+            <label class="block text-[12px] text-[#94A3B8] mb-1">Concepto / Descripción</label>
+            <input type="text" id="txTitle" required placeholder="Ej. Supermercado, Pago de nómina, Café..." class="w-full bg-[#1B1E2E] text-white text-[14px] px-4 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
           </div>
 
-          <div class="p-6 rounded-2xl bg-ink/60 border border-cream/10">
-            <div class="flex justify-between items-baseline">
-              <h3 class="font-display text-xl text-cream font-medium">Cappelletti de Cordero</h3>
-              <span class="text-mint font-semibold">Plato Fuerte</span>
-            </div>
-            <p class="mt-2 text-sm text-cream-dim font-light">Pasta fresca elaborada a mano y rellena de cordero braceado en su propia reducción de romero.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESERVATION SECTION -->
-    <section id="reservar" class="py-24 bg-ink relative">
-      <div class="mx-auto max-w-3xl px-5 sm:px-8">
-        <div class="rounded-3xl border border-cream/15 bg-ink-soft p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div class="text-center">
-            <span class="text-[0.7rem] uppercase tracking-[0.32em] text-mint">Atención Directa</span>
-            <h2 class="mt-3 font-display text-3xl sm:text-4xl text-cream">Solicitud de Reserva</h2>
-            <p class="mt-2 text-cream-dim text-sm font-light">Reserva tu mesa en el Altamira Village Hotel &amp; Suite.</p>
-          </div>
-
-          <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          <!-- Cuenta Bancaria y Categoría -->
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs uppercase tracking-wider text-cream-dim mb-2">Nombre completo</label>
-              <input type="text" id="res-name" class="w-full rounded-xl bg-ink border border-cream/20 px-4 py-3 text-sm text-cream focus:border-mint focus:outline-none transition-colors" placeholder="Ej. Carlos Silva">
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-cream-dim mb-2">Teléfono / WhatsApp</label>
-              <input type="tel" id="res-phone" class="w-full rounded-xl bg-ink border border-cream/20 px-4 py-3 text-sm text-cream focus:border-mint focus:outline-none transition-colors" placeholder="Ej. 0412 1234567">
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-cream-dim mb-2">Fecha deseada</label>
-              <input type="date" id="res-date" class="w-full rounded-xl bg-ink border border-cream/20 px-4 py-3 text-sm text-cream focus:border-mint focus:outline-none transition-colors">
-            </div>
-            <div>
-              <label class="block text-xs uppercase tracking-wider text-cream-dim mb-2">Número de Personas</label>
-              <select id="res-people" class="w-full rounded-xl bg-ink border border-cream/20 px-4 py-3 text-sm text-cream focus:border-mint focus:outline-none transition-colors">
-                <option>2 Personas</option>
-                <option>3 - 4 Personas</option>
-                <option>5 - 8 Personas</option>
-                <option>Grupo grande / Evento</option>
+              <label class="block text-[12px] text-[#94A3B8] mb-1">Cuenta</label>
+              <select id="txAccount" required class="w-full bg-[#1B1E2E] text-white text-[13px] px-3 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]">
+                <!-- Opciones dinámicas -->
               </select>
             </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs uppercase tracking-wider text-cream-dim mb-2">Notas adicionales</label>
-              <textarea id="res-notes" rows="3" class="w-full rounded-xl bg-ink border border-cream/20 px-4 py-3 text-sm text-cream focus:border-mint focus:outline-none transition-colors" placeholder="Cumpleaños, mesa cerca de la terraza, etc."></textarea>
-            </div>
-            <div class="sm:col-span-2 text-center mt-2">
-              <a id="btn-send-whatsapp" href="https://api.whatsapp.com/send?phone=584127005557" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-block rounded-full bg-mint px-10 py-4 text-sm font-medium tracking-wide text-ink transition-all hover:bg-cream hover:shadow-[0_0_30px_rgba(159,216,180,0.5)] active:scale-95 touch-manipulation cursor-pointer">
-                Enviar reserva por WhatsApp
-              </a>
+            <div>
+              <label class="block text-[12px] text-[#94A3B8] mb-1">Categoría</label>
+              <select id="txCategory" class="w-full bg-[#1B1E2E] text-white text-[13px] px-3 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]">
+                <option value="Comida">🍔 Comida</option>
+                <option value="Transporte">🚗 Transporte</option>
+                <option value="Servicios">💡 Servicios</option>
+                <option value="Compras">🛍️ Compras</option>
+                <option value="Salud">💊 Salud</option>
+                <option value="Salario">💼 Salario / Pago</option>
+                <option value="Transferencia">🔄 Transferencia</option>
+                <option value="Otros">📌 Otros</option>
+              </select>
             </div>
           </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl mint-pill-active text-[15px] mt-2 shadow-lg active:scale-[0.99] transition">
+            Guardar Movimiento
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: AGREGAR O EDITAR CUENTA BANCARIA (Saldo manual directo) -->
+    <div id="accountModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-[#151826] w-full max-w-lg rounded-t-[30px] sm:rounded-[30px] p-6 border-t sm:border border-indigo-500/20 animate-fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="accountModalTitle" class="text-[18px] font-bold">Nueva Cuenta</h3>
+          <button onclick="closeModal('accountModal')" class="w-8 h-8 rounded-full bg-[#1B1E2E] flex items-center justify-center text-[#94A3B8] hover:text-white">✕</button>
+        </div>
+
+        <form id="accountForm" onsubmit="saveAccount(event)" class="space-y-3.5">
+          <input type="hidden" id="accId" value="" />
+
+          <div>
+            <label class="block text-[12px] text-[#94A3B8] mb-1">Nombre del Banco o Billetera</label>
+            <input type="text" id="accName" required placeholder="Ej. Banesco, Mercantil, Zelle, Efectivo..." class="w-full bg-[#1B1E2E] text-white text-[14px] px-4 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[12px] text-[#94A3B8] mb-1">Saldo Actual Manual</label>
+              <input type="number" id="accBalance" step="0.01" required placeholder="0.00" class="w-full bg-[#1B1E2E] text-white text-[16px] font-bold px-4 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
+            </div>
+            <div>
+              <label class="block text-[12px] text-[#94A3B8] mb-1">Tipo de Cuenta</label>
+              <select id="accType" class="w-full bg-[#1B1E2E] text-white text-[13px] px-3 py-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]">
+                <option value="bank">🏦 Banco</option>
+                <option value="cash">💵 Efectivo</option>
+                <option value="savings">💳 Ahorros / Tarjeta</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[12px] text-[#94A3B8] mb-1">Nota corta (opcional)</label>
+            <input type="text" id="accNote" placeholder="Ej. Cuenta corriente, Dólares físico..." class="w-full bg-[#1B1E2E] text-white text-[13px] px-4 py-2.5 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
+          </div>
+
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" id="deleteAccountBtn" onclick="deleteCurrentAccount()" class="hidden px-4 py-3.5 rounded-2xl bg-rose-500/20 text-rose-300 text-[13px] font-bold">
+              Eliminar
+            </button>
+            <button type="submit" class="flex-1 py-3.5 rounded-2xl mint-pill-active text-[15px] shadow-lg">
+              Guardar Cuenta
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: EDITAR NOMBRE DE USUARIO -->
+    <div id="nameModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-[#151826] w-full max-w-[360px] rounded-[28px] p-6 border border-indigo-500/20 animate-fade-up">
+        <h3 class="text-[17px] font-bold mb-1">Tu Nombre</h3>
+        <p class="text-[12px] text-[#94A3B8] mb-4">Personaliza el saludo principal de tu banco</p>
+        <input type="text" id="userNameInput" maxlength="20" class="w-full bg-[#1B1E2E] text-white text-[15px] font-semibold px-4 py-3 rounded-2xl mb-4 focus:outline-none focus:ring-2 focus:ring-[#8B5CF6]" />
+        <div class="flex gap-2">
+          <button onclick="closeModal('nameModal')" class="flex-1 py-2.5 rounded-xl bg-[#1B1E2E] text-[13px] font-semibold text-[#94A3B8]">Cancelar</button>
+          <button onclick="saveUserName()" class="flex-1 py-2.5 rounded-xl mint-pill-active text-[13px]">Guardar</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- LOCATION & MAP SECTION -->
-    <section id="contacto" class="py-20 bg-ink-soft border-t border-cream/10">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="text-[0.7rem] uppercase tracking-[0.32em] text-mint">Encuéntranos</span>
-          <h2 class="mt-3 font-display text-4xl text-cream">Ubicación &amp; Horarios</h2>
-          
-          <div class="mt-8 space-y-4 text-sm text-cream-dim">
-            <p class="flex items-start gap-3">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-mint shrink-0 mt-0.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <span><strong>Dirección:</strong> 5ta Transversal con Av. Luis Roche, Nivel Terrazas del Hotel Altamira Village, Altamira, Caracas 1060.</span>
-            </p>
+    <!-- MODAL 4: MENÚ RÁPIDO (Botón superior derecho de 4 cuadros) -->
+    <div id="quickMenuModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-[#151826] w-full max-w-[360px] rounded-[28px] p-5 border border-indigo-500/20 animate-fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-[16px] font-bold">Acciones Rápidas</h3>
+          <button onclick="closeModal('quickMenuModal')" class="w-7 h-7 rounded-full bg-[#1B1E2E] text-[#94A3B8] text-xs">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="closeModal('quickMenuModal'); openTransactionModal('expense')" class="p-4 rounded-2xl bg-[#1B1E2E] hover:bg-[#252A42] border border-indigo-500/10 text-left transition">
+            <span class="text-xl block mb-1.5">💸</span>
+            <p class="text-[13px] font-bold text-white">Anotar Gasto</p>
+            <p class="text-[11px] text-[#94A3B8]">Restar de cuenta</p>
+          </button>
+          <button onclick="closeModal('quickMenuModal'); openTransactionModal('income')" class="p-4 rounded-2xl bg-[#1B1E2E] hover:bg-[#252A42] border border-indigo-500/10 text-left transition">
+            <span class="text-xl block mb-1.5">💰</span>
+            <p class="text-[13px] font-bold text-[#38BDF8]">Anotar Ingreso</p>
+            <p class="text-[11px] text-[#94A3B8]">Sumar a cuenta</p>
+          </button>
+          <button onclick="closeModal('quickMenuModal'); openAccountModal()" class="p-4 rounded-2xl bg-[#1B1E2E] hover:bg-[#252A42] border border-indigo-500/10 text-left transition">
+            <span class="text-xl block mb-1.5">🏦</span>
+            <p class="text-[13px] font-bold text-white">Nueva Cuenta</p>
+            <p class="text-[11px] text-[#94A3B8]">Banco o efectivo</p>
+          </button>
+          <button onclick="closeModal('quickMenuModal'); switchTab('wallet')" class="p-4 rounded-2xl bg-[#1B1E2E] hover:bg-[#252A42] border border-indigo-500/10 text-left transition">
+            <span class="text-xl block mb-1.5">✏️</span>
+            <p class="text-[13px] font-bold text-white">Editar Saldos</p>
+            <p class="text-[11px] text-[#94A3B8]">Ajuste manual</p>
+          </button>
+        </div>
+      </div>
+    </div>
 
-            <p class="flex items-start gap-3">
-              <svg xmln
+    <!-- MODAL 5: CONFIRMACIÓN DE REINICIO -->
+    <div id="confirmResetModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-[#151826] w-full max-w-[350px] rounded-[28px] p-6 border border-indigo-500/20 animate-fade-up text-center">
+        <p class="text-[17px] font-bold mb-2">¿Restaurar datos iniciales?</p>
+        <p class="text-[13px] text-[#94A3B8] mb-5">Se reemplazarán tus cuentas y movimientos actuales por los valores de ejemplo.</p>
+        <div class="flex gap-2.5">
+          <button onclick="closeModal('confirmResetModal')" class="flex-1 py-2.5 rounded-xl bg-[#1B1E2E] text-[13px] font-semibold">Cancelar</button>
+          <button onclick="resetAppData()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-[13px] font-bold">Sí, restaurar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST FLOTANTE -->
+    <div id="toastMsg" class="pointer-events-none opacity-0 transition-opacity duration-300 fixed top-6 left-1/2 -translate-x-1/2 bg-[#1B1E2E] border border-[#8B5CF6]/50 text-white text-[13px] font-semibold px-4 py-2.5 rounded-full shadow-2xl shadow-indigo-950/80 z-50 whitespace-nowrap">
+      Guardado correctamente
+    </div>
+  </div>
+
+  <script>
+    // ==================== ESTADO Y PERSISTENCIA ====================
+    const STORAGE_KEY = 'neovault_manual_bank_v1';
+
+    const DEFAULT_STATE = {
+      userName: 'Alex',
+      currency: '$',
+      activeFilter: 'all',
+      accounts: [
+        {
+          id: 'acc-1',
+          name: 'Banco Principal',
+          type: 'bank',
+          balance: 2850.00,
+          active: true, // ON = iluminado menta y sumado al Balance Total
+          note: 'Cuenta Corriente'
+        },
+        {
+          id: 'acc-2',
+          name: 'Efectivo',
+          type: 'cash',
+          balance: 420.00,
+          active: true,
+          note: 'Billetera física'
+        },
+        {
+          id: 'acc-3',
+          name: 'Billetera Digital',
+          type: 'bank',
+          balance: 980.00,
+          active: true,
+          note: 'Zelle / PayPal'
+        },
+        {
+          id: 'acc-4',
+          name: 'Fondo Ahorro',
+          type: 'savings',
+          balance: 1500.00,
+          active: false, // OFF = tarjeta oscura y excluida del balance disponible
+          note: 'Reserva bloqueada'
+        }
+      ],
+      transactions: [
+        {
+          id: 'tx-1',
+          type: 'income',
+          title: 'Pago de Proyecto',
+          amount: 1800.00,
+          category: 'Salario',
+          accountId: 'acc-1',
+          date: 'Hoy, 10:30 AM'
+        },
+        {
+          id: 'tx-2',
+          type: 'expense',
+          title: 'Compra Supermercado',
+          amount: 145.50,
+          category: 'Comida',
+          accountId: 'acc-1',
+          date: 'Hoy, 02:15 PM'
+        },
+        {
+          id: 'tx-3',
+          type: 'expense',
+          title: 'Gasolina y Transporte',
+          amount: 45.00,
+          category: 'Transporte',
+          accountId: 'acc-2',
+          date: 'Ayer'
+        },
+        {
+          id: 'tx-4',
+          type: 'expense',
+          title: 'Internet y Servicios',
+          amount: 60.00,
+          category: 'Servicios',
+          accountId: 'acc-3',
+          date: 'Hace 2 días'
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Error guardando datos:', e);
+      }
+    }
+
+    // ==================== UTILIDADES DE FORMATO ====================
+    function formatMoney(amount, showDecimals = true) {
+      const num = Number(amount) || 0;
+      const formatted = num.toLocaleString('en-US', {
+        minimumFractionDigits: showDecimals ? 2 : 0,
+        maximumFractionDigits: showDecimals ? 2 : 0
+      });
+      return `${state.currency}${formatted}`;
+    }
+
+    function updateFormattedDate() {
+      const now = new Date();
+      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const dayNum = String(now.getDate()).padStart(2, '0');
+      const year = now.getFullYear();
+      document.getElementById('currentDateText').textContent = `${dayName}, ${monthName} ${dayNum}, ${year}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // ==================== ICONOS SVG POR TIPO DE CUENTA ====================
+    function getAccountIconSVG(type, isActive) {
+      const strokeColor = isActive ? '#FFFFFF' : '#38BDF8';
+      if (type === 'cash') {
+        return `
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M6 12h.01M18 12h.01"></path>
+          </svg>`;
+      }
+      if (type === 'savings') {
+        return `
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>`;
+      }
+      // Banco por defecto
+      return `
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 22 7 12 2"></polygon>
+          <polyline points="2 17 22 17"></polyline>
+          <line x1="6" y1="10" x2="6" y2="14"></line>
+          <line x1="10" y1="10" x2="10" y2="14"></line>
+          <line x1="14" y1="10" x2="14" y2="14"></line>
+          <line x1="18" y1="10" x2="18" y2="14"></line>
+        </svg>`;
+    }
+
+    // ==================== RENDERIZADO PRINCIPAL ====================
+    function renderAll() {
+      // 1. Header y Nombre
+      document.getElementById('headerUserNameBtn').textContent = `${state.userName}!`;
+      document.getElementById('settingsUserNameDisplay').textContent = state.userName;
+
+      // 2. Cálculos de Balance Total (solo cuentas con active === true)
+      const activeAccounts = state.accounts.filter(acc => acc.active);
+      const totalBalance = activeAccounts.reduce((sum, acc) => sum + Number(acc.balance), 0);
+
+      const totalIncome = state.transactions
+        .filter(t => t.type === 'income')
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const totalExpense = state.transactions
+        .filter(t => t.type === 'expense')
+        .reduce((sum, t) => sum + Number(t.amount), 0);
+
+      const savingsRate = totalIncome > 0
+        ? Math.max(0, Math.round(((totalIncome - totalExpense) / totalIncome) * 100))
+        : 0;
+
+      // Mostrar en Tarjeta Principal
+      const showDecimals = totalBalance % 1 !== 0;
+      document.getElementById('totalBalanceDisplay').textContent = formatMoney(totalBalance, showDecimals);
+      document.getElementById('activeAccountsSubtitle').textContent =
+        activeAccounts.length === state.accounts.length
+          ? 'Todas tus cuentas incluidas'
+          : `${activeAccounts.length} de ${state.accounts.length} cuentas activas`;
+
+      document.getElementById('metricIncome').textContent = `+${formatMoney(totalIncome, false)}`;
+      document.getElementById('metricExpense').textContent = `-${formatMoney(totalExpense, false)}`;
+      document.getElementById('metricActiveCount').textContent = `${activeAccounts.length}/${state.accounts.length}`;
+      document.getElementById('metricSavingsRate').textContent = `${savingsRate}%`;
+
+      // 3. Renderizar Pills de Filtro
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const filter = btn.getAttribute('data-filter');
+        if (filter === state.activeFilter) {
+          btn.className = 'filter-pill mint-pill-active px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition';
+        } else {
+          btn.className = 'filter-pill bg-[#1B1E2E] text-[#94A3B8] hover:text-white px-4 py-2 rounded-full text-[13px] font-medium whitespace-nowrap transition';
+        }
+      });
+
+      // 4. Renderizar Cuadrícula de Cuentas Bancarias
+      renderAccountsGrid();
+
+      // 5. Renderizar Movimientos Recientes
+      renderTransactions();
+
+      // 6. Renderizar Vista Estadísticas y Billetera
+      renderStatsView(totalIncome, totalExpense);
+      renderWalletManageView();
+      updateCurrencyButtons();
+    }
+
+    function renderAccountsGrid() {
+      const grid = document.getElementById('accountsGrid');
+      const filtered = state.activeFilter === 'all'
+        ? state.accounts
+        : state.accounts.filter(a => a.type === state.activeFilter);
+
+      let html = filtered.map(acc => {
+        const isActive = acc.active;
+        const cardClass = isActive ? 'active-card' : 'dark-card';
+        const titleColor = 'text-white';
+        const subColor = isActive ? 'text-white/80' : 'text-[#94A3B8]';
+        const statusLabelColor = isActive ? 'text-white font-extrabold' : 'text-[#94A3B8] font-semibold';
+        const editIconColor = isActive ? '#FFFFFF' : '#94A3B8';
+
+        return `
+          <div onclick="openAccountModal('${acc.id}')" class="${cardClass} rounded-[24px] p-4 flex flex-col justify-between min-h-[168px] cursor-pointer relative select-none">
+            <!-- Fila Superior: Icono de cuenta + Icono de edición rápida -->
+            <div class="flex items-center justify-between">
+              <div class="w-10 h-10 rounded-xl ${isActive ? 'bg-white/15 backdrop-blur-sm' : 'bg-[#0E101A]/70'} flex items-center justify-center">
+                ${getAccountIconSVG(acc.type, isActive)}
+              </div>
+              <span class="p-1.5 rounded-lg ${isActive ? 'bg-white/15' : 'bg-white/5'}" title="Editar saldo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${editIconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Centro: Nombre de la cuenta + Saldo Manual -->
+            <div class="my-2.5">
+              <h4 class="text-[15px] font-bold leading-snug truncate ${titleColor}">${acc.name}</h4>
+              <p class="text-[19px] font-extrabold tracking-tight mt-0.5 ${titleColor}">
+                ${formatMoney(acc.balance)}
+              </p>
+              <p class="text-[11px] truncate mt-0.5 ${subColor}">${acc.note || 'Cuenta manual'}</p>
+            </div>
+
+            <!-- Fila Inferior: ON/OFF + Toggle Switch -->
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[12px] tracking-wide ${statusLabelColor}">
+                ${isActive ? 'ON' : 'OFF'}
+              </span>
+              <div onclick="toggleAccountActive(event, '${acc.id}')" class="toggle-track ${isActive ? 'on' : 'off'}" title="Incluir o excluir del Balance Total">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Tarjeta "+ Agregar Cuenta" para completar o ampliar la cuadrícula
+      html += `
+        <button onclick="openAccountModal()" class="rounded-[24px] p-4 min-h-[168px] border-2 border-dashed border-[#2C314A] hover:border-[#8B5CF6]/70 bg-[#151826]/60 flex flex-col items-center justify-center text-center transition group">
+          <div class="w-11 h-11 rounded-2xl bg-[#1B1E2E] group-hover:bg-gradient-to-br group-hover:from-[#8B5CF6] group-hover:to-[#38BDF8] text-[#38BDF8] group-hover:text-white flex items-center justify-center mb-2.5 transition">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <p class="text-[13px] font-bold text-white">Añadir Cuenta</p>
+          <p class="text-[11px] text-[#94A3B8] mt-0.5">Banco, Zelle o Efectivo</p>
+        </button>
+      `;
+
+      grid.innerHTML = html;
+    }
+
+    function renderTransactions() {
+      const recentList = document.getElementById('recentTransactionsList');
+      const fullList = document.getElementById('fullTransactionsList');
+
+      if (state.transactions.length === 0) {
+        const emptyHtml = `
+          <div class="bg-[#1B1E2E]/70 rounded-2xl p-5 text-center text-[13px] text-[#94A3B8]">
+            Aún no has anotado movimientos. Toca el botón <strong>+</strong> para registrar tu primer gasto o ingreso.
+          </div>`;
+        recentList.innerHTML = emptyHtml;
+        fullList.innerHTML = emptyHtml;
+        return;
+      }
+
+      const buildItem = (tx, allowDelete = false) => {
+        const acc = state.accounts.find(a => a.id === tx.accountId);
+        const accName = acc ? acc.name : 'Cuenta eliminada';
+        const isIncome = tx.type === 'income';
+        const amountPrefix = isIncome ? '+' : '-';
+        const amountColor = isIncome ? 'text-[#38BDF8]' : 'text-white';
+        const badgeBg = isIncome ? 'bg-indigo-500/20 text-[#38BDF8]' : 'bg-rose-500/15 text-rose-400';
+
+        return `
+          <div class="bg-[#1B1E2E] border border-indigo-500/10 rounded-[20px] p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${badgeBg} flex items-center justify-center font-bold text-[15px] shrink-0">
+                ${isIncome ? '↓' : '↑'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-[14px] font-bold text-white truncate">${tx.title}</p>
+                <p class="text-[11px] text-[#94A3B8] truncate">${accName} • ${tx.category} • ${tx.date}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[14px] font-extrabold ${amountColor}">
+                ${amountPrefix}${formatMoney(tx.amount)}
+              </span>
+              ${allowDelete ? `
+                <button onclick="deleteTransaction('${tx.id}')" class="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-[#94A3B8] hover:text-rose-300 transition" title="Eliminar movimiento">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14H6L5 6"></path>
+                  </svg>
+                </button>` : ''}
+            </div>
+          </div>
+        `;
+      };
+
+      recentList.innerHTML = state.transactions.slice(0, 4).map(t => buildItem(t, false)).join('');
+      fullList.innerHTML = state.transactions.map(t => buildItem(t, true)).join('');
+    }
+
+    function renderStatsView(totalIncome, totalExpense) {
+      const net = totalIncome - totalExpense;
+      const netEl = document.getElementById('statsNetFlow');
+      netEl.textContent = `${net >= 0 ? '+' : '-'}${formatMoney(Math.abs(net))}`;
+      netEl.className = `text-[24px] font-extrabold mt-0.5 ${net >= 0 ? 'text-[#38BDF8]' : 'text-rose-400'}`;
+
+      document.getElementById('statsTotalIncome').textContent = formatMoney(totalIncome);
+      document.getElementById('statsTotalExpense').textContent = formatMoney(totalExpense);
+
+      const maxVal = Math.max(totalIncome, totalExpense, 1);
+      document.getElementById('statsIncomeBar').style.width = `${Math.round((totalIncome / maxVal) * 100)}%`;
+      document.getElementById('statsExpenseBar').style.width = `${Math.round((totalExpense / maxVal) * 100)}%`;
+
+      // Agrupar gastos por categoría
+      const expenses = state.transactions.filter(t => t.type === 'expense');
+      const catMap = {};
+      expenses.forEach(e => {
+        catMap[e.category] = (catMap[e.category] || 0) + Number(e.amount);
+      });
+
+      const catContainer = document.getElementById('categoryBreakdownList');
+      const entries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      if (entries.length === 0) {
+        catContainer.innerHTML = `<p class="text-[13px] text-[#94A3B8] bg-[#1B1E2E] p-4 rounded-2xl">No hay gastos registrados para analizar.</p>`;
+        return;
+      }
+
+      catContainer.innerHTML = entries.map(([cat, amount]) => {
+        const pct = totalExpense > 0 ? Math.round((amount / totalExpense) * 100) : 0;
+        return `
+          <div class="bg-[#1B1E2E] border border-indigo-500/10 rounded-2xl p-3.5">
+            <div class="flex justify-between text-[13px] font-bold mb-1.5">
+              <span>${cat}</span>
+              <span>${formatMoney(amount)} <span class="text-[#94A3B8] font-normal">(${pct}%)</span></span>
+            </div>
+            <div class="w-full h-2 bg-[#0E101A] rounded-full overflow-hidden">
+              <div class="h-full mint-gradient rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWalletManageView() {
+      const list = document.getElementById('manageAccountsList');
+      list.innerHTML = state.accounts.map(acc => `
+        <div class="bg-[#1B1E2E] border border-indigo-500/15 rounded-[22px] p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#0E101A] flex items-center justify-center shrink-0">
+              ${getAccountIconSVG(acc.type, false)}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-[15px] font-bold truncate">${acc.name}</p>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${acc.active ? 'bg-indigo-500/25 text-[#38BDF8]' : 'bg-white/10 text-[#94A3B8]'} font-bold">
+                  ${acc.active ? 'Activa' : 'Oculta'}
+                </span>
+              </div>
+              <p class="text-[16px] font-extrabold text-[#38BDF8] mt-0.5">${formatMoney(acc.balance)}</p>
+              <p class="text-[11px] text-[#94A3B8]">${acc.note || ''}</p>
+            </div>
+          </div>
+          <button onclick="openAccountModal('${acc.id}')" class="px-3.5 py-2 rounded-xl bg-[#0E101A] hover:bg-gradient-to-r hover:from-[#8B5CF6] hover:to-[#3B82F6] text-white text-[12px] font-bold transition shrink-0">
+            Editar Saldo
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ACCIONES E INTERACCIONES ====================
+    function toggleAccountActive(event, id) {
+      event.stopPropagation();
+      const acc = state.accounts.find(a => a.id === id);
+      if (!acc) return;
+      acc.active = !acc.active;
+      saveState();
+      renderAll();
+      showToast(acc.active ? `${acc.name} incluida en el balance` : `${acc.name} excluida del balance`);
+    }
+
+    function setFilter(filter) {
+      state.activeFilter = filter;
+      saveState();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      ['home', 'stats', 'settings', 'wallet'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-tab');
+        const dot = btn.querySelector('.nav-dot');
+        if (target === tabName) {
+          btn.classList.remove('text-[#64748B]');
+          btn.classList.add('text-[#8B5CF6]');
+          dot.classList.remove('opacity-0');
+        } else {
+          btn.classList.add('text-[#64748B]');
+          btn.classList.remove('text-[#8B5CF6]');
+          dot.classList.add('opacity-0');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== MODALES ====================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openQuickMenu() {
+      document.getElementById('quickMenuModal').classList.remove('hidden');
+    }
+
+    function openNameModal() {
+      document.getElementById('userNameInput').value = state.userName;
+      document.getElementById('nameModal').classList.remove('hidden');
+    }
+
+    function saveUserName() {
+      const val = document.getElementById('userNameInput').value.trim();
+      if (val) {
+        state.userName = val;
+        saveState();
+        renderAll();
+        showToast('Nombre actualizado');
+      }
+      closeModal('nameModal');
+    }
+
+    // Modal de Transacción (Anotar Gasto/Ingreso)
+    function openTransactionModal(defaultType = 'expense') {
+      if (state.accounts.length === 0) {
+        showToast('Primero crea una cuenta bancaria');
+        openAccountModal();
+        return;
+      }
+      const select = document.getElementById('txAccount');
+      select.innerHTML = state.accounts
+        .map(a => `<option value="${a.id}">${a.name} (${formatMoney(a.balance)})</option>`)
+        .join('');
+
+      document.getElementById('txAmount').value = '';
+      document.getElementById('txTitle').value = '';
+      setTxType(defaultType);
+      document.getElementById('transactionModal').classList.remove('hidden');
+    }
+
+    function setTxType(type) {
+      document.getElementById('txType').value = type;
+      const expBtn = document.getElementById('typeExpenseBtn');
+      const incBtn = document.getElementById('typeIncomeBtn');
+
+      if (type === 'expense') {
+        expBtn.className = 'py-2.5 rounded-xl text-[13px] font-bold bg-rose-500 text-white transition';
+        incBtn.className = 'py-2.5 rounded-xl text-[13px] font-bold text-[#94A3B8] transition';
+      } else {
+        incBtn.className = 'py-2.5 rounded-xl text-[13px] font-bold mint-pill-active transition';
+        expBtn.className = 'py-2.5 rounded-xl text-[13px] font-bold text-[#94A3B8] transition';
+      }
+    }
+
+    function saveTransaction(e) {
+      e.preventDefault();
+      const type = document.getElementById('txType').value;
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const title = document.getElementById('txTitle').value.trim();
+      const accountId = document.getElementById('txAccount').value;
+      const category = document.getElementById('txCategory').value;
+
+      if (!amount || amount <= 0 || !title) return;
+
+      const account = state.accounts.find(a => a.id === accountId);
+      if (account) {
+        if (type === 'income') {
+          account.balance = Number(account.balance) + amount;
+        } else {
+          account.balance = Number(account.balance) - amount;
+        }
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      state.transactions.unshift({
+        id: 'tx-' + Date.now(),
+        type,
+        title,
+        amount,
+        category,
+        accountId,
+        date: `Hoy, ${timeStr}`
+      });
+
+      saveState();
+      renderAll();
+      closeModal('transactionModal');
+      showToast(type === 'income' ? 'Ingreso sumado a tu cuenta' : 'Gasto descontado de tu cuenta');
+    }
+
+    function deleteTransaction(txId) {
+      const idx = state.transactions.findIndex(t => t.id === txId);
+      if (idx === -1) return;
+      const tx = state.transactions[idx];
+
+      // Revertir saldo en la cuenta asociada
+      const acc = state.accounts.find(a => a.id === tx.accountId);
+      if (acc) {
+        if (tx.type === 'income') {
+          acc.balance = Number(acc.balance) - Number(tx.amount);
+        } else {
+          acc.balance = Number(acc.balance) + Number(tx.amount);
+        }
+      }
+
+      state.transactions.splice(idx, 1);
+      saveState();
+      renderAll();
+      showToast('Movimiento eliminado y saldo ajustado');
+    }
+
+    // Modal de Cuenta Bancaria (Crear o Editar saldo manual)
+    function openAccountModal(accountId = null) {
+      const delBtn = document.getElementById('deleteAccountBtn');
+      if (accountId) {
+        const acc = state.accounts.find(a => a.id === accountId);
+        if (!acc) return;
+        document.getElementById('accountModalTitle').textContent = 'Editar Cuenta y Saldo';
+        document.getElementById('accId').value = acc.id;
+        document.getElementById('accName').value = acc.name;
+        document.getElementById('accBalance').value = acc.balance;
+        document.getElementById('accType').value = acc.type;
+        document.getElementById('accNote').value = acc.note || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('accountModalTitle').textContent = 'Añadir Cuenta Bancaria';
+        document.getElementById('accId').value = '';
+        document.getElementById('accName').value = '';
+        document.getElementById('accBalance').value = '';
+        document.getElementById('accType').value = 'bank';
+        document.getElementById('accNote').value = '';
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('accountModal').classList.remove('hidden');
+    }
+
+    function saveAccount(e) {
+      e.preventDefault();
+      const id = document.getElementById('accId').value;
+      const name = document.getElementById('accName').value.trim();
+      const balance = parseFloat(document.getElementById('accBalance').value) || 0;
+      const type = document.getElementById('accType').value;
+      const note = document.getElementById('accNote').value.trim();
+
+      if (!name) return;
+
+      if (id) {
+        const acc = state.accounts.find(a => a.id === id);
+        if (acc) {
+          acc.name = name;
+          acc.balance = balance;
+          acc.type = type;
+          acc.note = note;
+        }
+        showToast('Saldo y cuenta actualizados');
+      } else {
+        state.accounts.push({
+          id: 'acc-' + Date.now(),
+          name,
+          balance,
+          type,
+          active: true,
+          note: note || 'Cuenta personal'
+        });
+        showToast('Nueva cuenta agregada');
+      }
+
+      saveState();
+      renderAll();
+      closeModal('accountModal');
+    }
+
+    function deleteCurrentAccount() {
+      const id = document.getElementById('accId').value;
+      if (!id) return;
+      state.accounts = state.accounts.filter(a => a.id !== id);
+      saveState();
+      renderAll();
+      closeModal('accountModal');
+      showToast('Cuenta eliminada');
+    }
+
+    // Ajustes y Moneda
+    function setCurrency(curr) {
+      state.currency = curr;
+      saveState();
+      renderAll();
+      showToast(`Moneda cambiada a ${curr}`);
+    }
+
+    function updateCurrencyButtons() {
+      document.querySelectorAll('.curr-btn').forEach(btn => {
+        if (btn.getAttribute('data-curr') === state.currency) {
+          btn.className = 'curr-btn py-2 rounded-xl text-[13px] font-bold mint-pill-active';
+        } else {
+          btn.className = 'curr-btn py-2 rounded-xl text-[13px] font-bold bg-[#0E101A] text-[#94A3B8]';
+        }
+      });
+    }
+
+    function copySummaryReport() {
+      const activeTotal = state.accounts.filter(a => a.active).reduce((s, a) => s + Number(a.balance), 0);
+      let text = `📊 Resumen Financiero de ${state.userName}\n`;
+      text += `Balance Total Activo: ${formatMoney(activeTotal)}\n\n`;
+      text += `Cuentas:\n`;
+      state.accounts.forEach(a => {
+        text += `- ${a.name}: ${formatMoney(a.balance)} (${a.active ? 'ON' : 'OFF'})\n`;
+      });
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Reporte copiado al portapapeles');
+    }
+
+    function openConfirmReset() {
+      document.getElementById('confirmResetModal').classList.remove('hidden');
+    }
+
+    function resetAppData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderAll();
+      closeModal('confirmResetModal');
+      showToast('Datos restaurados');
+    }
+
+    // Inicializar al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      updateFormattedDate();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
